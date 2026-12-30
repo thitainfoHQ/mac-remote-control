@@ -10,7 +10,9 @@ An open-source Android app to see and control your Mac. It connects to the Scree
 3. Keep the Mac awake while charging, with the lid open: **System Settings → Battery → Options → Prevent automatic sleeping on power adapter when the display is off**.
 
 ## Install on the phone
-Turn on USB debugging (Settings → About phone → tap Build number 7 times, then System → Developer options), plug the phone in, then:
+Download the APK from [Releases](https://github.com/thitainfoHQ/mac-remote-control/releases) on the phone, open it, and allow installing from that source when Android asks. It needs Android 11 or newer.
+
+Or build it yourself. Turn on USB debugging (Settings → About phone → tap Build number 7 times, then System → Developer options), plug the phone in, then:
 
     ./gradlew installRelease
 

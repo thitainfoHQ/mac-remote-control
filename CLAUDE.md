@@ -18,6 +18,11 @@ To try the app without a Mac, run the simulated one and connect the emulator to 
 
     FAKE_MAC_PORT=5999 FAKE_MAC_LOG=/tmp/events.log ./gradlew testDebugUnitTest --rerun --tests '*runFakeMac'
 
+## Releases
+Every version gets a `vX.Y.Z` tag and a GitHub release with the APK. Bump `versionCode` and `versionName` in `app/build.gradle.kts`, commit, push `main`, then run `scripts/release.sh NOTES_FILE`.
+
+APKs must always be signed with the same key (currently the maintainer's local debug key), or phones refuse the update.
+
 ## Architecture
 - `rfb/` is the protocol and has no Android imports, so it runs in JVM tests. `RfbClient` has a reader thread and a single-thread sender; decoded pixels go to a `PixelSink`. `FakeMac` in the tests is the matching server.
 - `MacSession` (ViewModel) owns the connection and all session state. Its public members are main-thread only, and callbacks from an old connection are dropped by comparing `client`.
