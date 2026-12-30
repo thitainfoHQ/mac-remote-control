@@ -19,7 +19,9 @@ To try the app without a Mac, run the simulated one and connect the emulator to 
     FAKE_MAC_PORT=5999 FAKE_MAC_LOG=/tmp/events.log ./gradlew testDebugUnitTest --rerun --tests '*runFakeMac'
 
 ## Releases
-Every version gets a `vX.Y.Z` tag and a GitHub release with the APK. Bump `versionCode` and `versionName` in `app/build.gradle.kts`, commit, push `main`, then run `scripts/release.sh NOTES_FILE`.
+Every version gets a `vX.Y.Z` tag and a GitHub release with the APK. Bump `versionCode` and `versionName` in `app/build.gradle.kts` through a pull request. Once it is merged, update local `main` and run `scripts/release.sh NOTES_FILE`.
+
+GitHub rejects direct pushes to `main` for everyone, and published `v*` tags can't be moved or deleted.
 
 APKs must always be signed with the same key (currently the maintainer's local debug key), or phones refuse the update.
 
